@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retinal Disease Classification System</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- Google Fonts: Inter for clean medical-grade typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <!-- SVG eye icon representing ophthalmology -->
+        <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="4" fill="currentColor"/>
+          <path d="M4 24C4 24 12 10 24 10C36 10 44 24 44 24C44 24 36 38 24 38C12 38 4 24 4 24Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-text">Retina<span class="logo-accent">Vision</span></span>
+      </div>
+      <nav class="header-nav">
+        <span class="nav-tag" data-en="Graduation Project" data-ar="مشروع تخرج">
+          Graduation Project
+        </span>
+        <button id="langBtn" class="lang-btn">AR</button>
+        <button id="themeBtn" class="theme-btn">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <div class="hero-badge"
+          data-en="Deep Learning · Ophthalmology · Computer Vision"
+          data-ar="تعلم عميق · طب العيون · رؤية حاسوبية">
+        Deep Learning · Ophthalmology · Computer Vision
+      </div>
+
+      <h1 class="hero-title">
+
+        <span
+          data-en="Retinal Disease"
+          data-ar="تصنيف أمراض الشبكية">
+          Retinal Disease
+        </span>
+
+        <br/>
+
+        <span
+          class="hero-title-accent"
+          data-en="Classification System"
+          data-ar="نظام تصنيف ذكي">
+          Classification System
+        </span>
+
+      </h1>
+
+      <p
+        class="hero-description"
+        data-en="Upload OCT retinal scans or Fundus images and receive AI-powered predictions using trained deep learning models for retinal disease classification."
+        data-ar="قم برفع صور OCT أو صور قاع العين Fundus للحصول على تشخيص ذكي باستخدام نماذج تعلم عميق مدربة على تصنيف أمراض الشبكية.">
+
+        Upload OCT retinal scans or Fundus images and receive AI-powered predictions
+        using trained deep learning models for retinal disease classification.
+
+      </p>
+
+      <!-- OCT-only notice -->
+      <div class="notice-banner">
+        <svg class="notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p
+          data-en="This system supports <strong>OCT scans and Fundus images</strong>. Please select the correct image type before analysis."
+          data-ar="يدعم هذا النظام <strong>صور OCT وصور قاع العين Fundus</strong>. يرجى اختيار نوع الصورة الصحيح قبل التحليل.">
+          This system supports <strong>OCT scans and Fundus images</strong>.
+          Please select the correct image type before analysis.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ MAIN CONTENT ══════════════════ -->
+  <main class="main-content">
+    <div class="content-grid">
+
+      <!-- ── Upload Card ── -->
+      <section class="card upload-card">
+        <div class="card-header">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <h2 class="card-title" data-en="Upload OCT Image" data-ar="رفع صورة OCT">Upload OCT Image</h2>
+        </div>
+
+        <!-- Model selection -->
+        <div class="model-selector">
+          <p
+            class="model-selector-title"
+            data-en="Select Image Type"
+            data-ar="اختر نوع الصورة">
+            Select Image Type
+          </p>
+
+          <label class="model-option">
+            <input type="radio" name="modelType" value="oct" checked>
+            <span data-en="OCT Scan" data-ar="صورة OCT">OCT Scan</span>
+          </label>
+
+          <label class="model-option">
+            <input type="radio" name="modelType" value="fundus">
+            <span data-en="Fundus Image" data-ar="صورة قاع العين">Fundus Image</span>
+          </label>
+        </div>
+        <!-- Drop zone -->
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="imageInput" accept="image/*" hidden />
+          <div class="drop-zone-content" id="dropZoneContent">
+            <svg class="drop-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="12" width="48" height="40" rx="4" stroke="currentColor" stroke-width="2"/>
+              <circle cx="22" cy="26" r="5" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 42L20 30L28 38L38 26L56 44" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <p class="drop-title" data-en="Drag & drop your OCT image here" data-ar="اسحب وأفلت صورة OCT هنا">
+              Drag &amp; drop your OCT image here</p>
+              
+              <p class="drop-subtitle" data-en="or click to browse files" data-ar="أو اضغط لاختيار ملف">
+                or click to browse files</p>
+                
+              <span class="drop-formats" data-en="Supports: JPG, PNG, BMP, TIFF" data-ar="يدعم: JPG, PNG, BMP, TIFF">
+                Supports: JPG, PNG, BMP, TIFF</span>
+          </div>
+          <!-- Preview (hidden until image is selected) -->
+          <div class="preview-container" id="previewContainer" style="display:none;">
+            <img id="previewImage" class="preview-img" alt="OCT scan preview" />
+            <div class="preview-overlay">
+              <span
+                data-en="Click to change image"
+                data-ar="اضغط لتغيير الصورة">
+                Click to change image
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image info row -->
+        <div class="image-info" id="imageInfo" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <span id="imageFileName">No file selected</span>
+          <span id="imageFileSize" class="file-size"></span>
+        </div>
+
+        <!-- Error message -->
+        <div class="error-message" id="errorMessage" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+          <span
+            id="errorText"
+            data-en="Please select an image before predicting."
+            data-ar="يرجى اختيار صورة قبل بدء التحليل.">
+
+            Please select an image before predicting.
+          </span>
+        </div>
+
+        <!-- Predict button -->
+        <button class="btn-predict" id="predictBtn" onclick="predict()">
+          <span
+              class="btn-text"
+              data-en="Analyze Image"
+              data-ar="تحليل الصورة"
+            >
+              Analyze Image
+          </span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </section>
+
+      <!-- ── Result Card ── -->
+      <section class="card result-card" id="resultCard">
+
+        <!-- Idle state -->
+        <div class="result-idle" id="resultIdle">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+            <path d="M26 40C26 40 30 32 40 32C50 32 54 40 54 40C54 40 50 48 40 48C30 48 26 40 26 40Z" stroke="currentColor" stroke-width="2"/>
+            <circle cx="40" cy="40" r="5" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <h3 data-en="Awaiting Analysis" data-ar="بانتظار التحليل">Awaiting Analysis</h3>
+          <p
+            data-en="Upload an OCT retinal image and click <strong>Analyze Image</strong> to see the prediction."
+            data-ar="ارفع صورة OCT للشبكية ثم اضغط <strong>تحليل الصورة</strong> لعرض النتيجة.">
+            Upload an OCT retinal image and click <strong>Analyze Image</strong> to see the prediction.
+          </p>
+        </div>
+
+        <!-- Loading state -->
+        <div class="result-loading" id="resultLoading" style="display:none;">
+          <div class="spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring spinner-ring--delay"></div>
+          </div>
+          <h3
+            data-en="Analyzing OCT Scan..."
+            data-ar="جاري تحليل صورة OCT..."
+            >Analyzing OCT Scan...
+          </h3>
+          <p
+            data-en="The deep learning model is processing your retinal image. Please wait."
+            data-ar="يقوم نموذج التعلم العميق بتحليل صورة الشبكية الخاصة بك. الرجاء الانتظار.">
+            The deep learning model is processing your retinal image. Please wait.
+          </p>
+          <div class="loading-steps">
+            <div class="loading-step active" id="step1">
+              <div class="step-dot"></div>
+              <span data-en="Preprocessing image" data-ar="معالجة الصورة">Preprocessing image</span>
+            </div>
+            <div class="loading-step" id="step2">
+              <div class="step-dot"></div>
+              <span data-en="Running neural network" data-ar="تشغيل الشبكة العصبية">Running neural network</span>
+            </div>
+            <div class="loading-step" id="step3">
+              <div class="step-dot"></div>
+              <span data-en="Computing results" data-ar="حساب النتائج">Computing results</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result state -->
+        <div class="result-output" id="resultOutput" style="display:none;">
+          <div class="result-badge" id="resultBadge">
+            <svg class="result-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span data-en="Analysis Complete" data-ar="اكتمل التحليل">Analysis Complete</span>
+          </div>
+
+          <div class="result-class-display">
+            <p class="result-label"
+                data-en="Predicted Condition"
+                data-ar="الحالة المتوقعة">
+                Predicted Condition
+            </p>
+            <h2 class="result-class" id="resultClass">—</h2>
+            <p class="result-full-name" id="resultFullName"></p>
+          </div>
+
+          <!-- Confidence meter -->
+          <div class="confidence-section">
+            <div class="confidence-header">
+              <span data-en="Confidence Score" data-ar="نسبة الثقة">Confidence Score</span>
+              <span class="confidence-value" id="confidenceValue">0%</span>
+            </div>
+            <div class="confidence-bar-track">
+              <div class="confidence-bar-fill" id="confidenceBarFill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Explanation -->
+          <div class="explanation-box">
+            <div class="explanation-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span data-en="Clinical Note" data-ar="ملاحظة سريرية">Clinical Note</span>
+            </div>
+            <p class="explanation-text" id="explanationText"></p>
+            <div class="recommendation-box">
+              <strong data-en="Recommended Action:" data-ar="الإجراء المقترح:">
+                Recommended Action:
+              </strong>
+              <p id="recommendationText"></p>
+            </div>
+            <p class="disclaimer"
+              data-en="<strong>Disclaimer:</strong> This AI prediction is for research and educational purposes only. It does not constitute a medical diagnosis. Always consult a qualified ophthalmologist."
+
+              data-ar="<strong>تنبيه:</strong> هذا التنبؤ الذكي مخصص للأغراض التعليمية والبحثية فقط، ولا يُعتبر تشخيصًا طبيًا. يرجى استشارة طبيب عيون مختص دائمًا.">
+
+              <strong>Disclaimer:</strong>
+              This AI prediction is for research and educational purposes only.
+              It does not constitute a medical diagnosis.
+              Always consult a qualified ophthalmologist.
+            </p>
+          </div>
+
+          <!-- Reset button -->
+          <button class="btn-reset" onclick="resetForm()"
+            data-en="Analyze Another Image"
+            data-ar="تحليل صورة أخرى">
+            Analyze Another Image
+          </button>
+        </div>
+
+      </section>
+
+    </div><!-- /content-grid -->
+  </main>
+
+  <!-- ══════════════════ CLASSES INFO ══════════════════ -->
+  <section class="classes-section">
+    <div class="classes-inner">
+      <h2 class="classes-title"
+          data-en="Detectable Retinal Conditions"
+          data-ar="الأمراض الشبكية التي يمكن اكتشافها">
+        Detectable Retinal Conditions
+      </h2>
+      <p class="classes-subtitle"
+        data-en="The model classifies OCT images into one of four categories"
+        data-ar="يقوم النموذج بتصنيف صور OCT إلى واحدة من أربع فئات">
+        The model classifies OCT images into one of four categories
+      </p>
+      <div class="classes-grid">
+
+        <div class="class-card" data-class="cnv">
+          <div class="class-card-top">
+            <div class="class-abbr">CNV</div>
+          </div>
+          <h3
+            data-en="Choroidal Neovascularization"
+            data-ar="تكوّن أوعية دموية غير طبيعية">
+            Choroidal Neovascularization
+          </h3>
+
+          <p
+            data-en="Abnormal blood vessel growth beneath the retina. A leading cause of severe vision loss in adults over 50."
+            data-ar="نمو غير طبيعي للأوعية الدموية أسفل الشبكية، ويُعد من أسباب فقدان البصر الشديد لدى البالغين فوق 50 عامًا.">
+            Abnormal blood vessel growth beneath the retina. A leading cause of severe vision loss in adults over 50.
+          </p>
+        </div>
+
+        <div class="class-card" data-class="dme">
+          <div class="class-card-top">
+            <div class="class-abbr">DME</div>
+          </div>
+          <h3
+            data-en="Diabetic Macular Edema"
+            data-ar="وذمة البقعة السكرية">
+            Diabetic Macular Edema
+          </h3>
+
+          <p
+            data-en="Fluid buildup in the macula caused by diabetic retinopathy. Requires active management to preserve vision."
+            data-ar="تجمع سوائل في منطقة البقعة بسبب اعتلال الشبكية السكري، ويتطلب متابعة للحفاظ على الرؤية.">
+            Fluid buildup in the macula caused by diabetic retinopathy. Requires active management to preserve vision.
+          </p>
+        </div>
+
+        <div class="class-card" data-class="drusen">
+          <div class="class-card-top">
+            <div class="class-abbr">DRUSEN</div>
+          </div>
+          <h3
+            data-en="Drusen Deposits"
+            data-ar="ترسبات دروزن">
+            Drusen Deposits
+          </h3>
+
+          <p
+            data-en="Yellow deposits beneath the retina linked to early age-related macular degeneration (AMD)."
+            data-ar="ترسبات صفراء أسفل الشبكية مرتبطة بالمراحل المبكرة من التنكس البقعي المرتبط بالعمر.">
+            Yellow deposits beneath the retina linked to early age-related macular degeneration (AMD).
+          </p>
+        </div>
+
+        <div class="class-card" data-class="normal">
+          <div class="class-card-top">
+            <div class="class-abbr">NRM</div>
+          </div>
+          <h3
+            data-en="Normal Retina"
+            data-ar="شبكية طبيعية">
+            Normal Retina
+          </h3>
+
+          <p
+            data-en="No retinal disease detected. Healthy retinal architecture with no signs of pathological changes."
+            data-ar="لم يتم اكتشاف أي مرض شبكي. تظهر الشبكية بشكل طبيعي دون تغيرات مرضية واضحة.">
+            No retinal disease detected. Healthy retinal architecture with no signs of pathological changes.
+          </p>
+        </div>
+        <div class="class-card" data-class="cataract">
+          <div class="class-card-top">
+            <div class="class-abbr">CAT</div>
+          </div>
+          <h3 data-en="Cataract" data-ar="إعتام عدسة العين">Cataract</h3>
+          <p
+            data-en="Clouding of the eye lens that may cause blurry or reduced vision."
+            data-ar="عتامة في عدسة العين قد تسبب تشوش أو ضعف في الرؤية.">
+            Clouding of the eye lens that may cause blurry or reduced vision.
+          </p>
+        </div>
+
+        <div class="class-card" data-class="diabetic">
+          <div class="class-card-top">
+            <div class="class-abbr">DR</div>
+          </div>
+          <h3 data-en="Diabetic Retinopathy" data-ar="اعتلال الشبكية السكري">Diabetic Retinopathy</h3>
+          <p
+            data-en="Retinal changes caused by diabetes and may require medical follow-up."
+            data-ar="تغيرات في الشبكية ناتجة عن مرض السكري وقد تحتاج إلى متابعة طبية.">
+            Retinal changes caused by diabetes and may require medical follow-up.
+          </p>
+        </div>
+
+        <div class="class-card" data-class="glaucoma">
+          <div class="class-card-top">
+            <div class="class-abbr">GLC</div>
+          </div>
+          <h3 data-en="Glaucoma" data-ar="المياه الزرقاء" (الزرق)">Glaucoma</h3>
+          <p
+            data-en="A condition that may damage the optic nerve and affect vision."
+            data-ar="حالة قد تسبب تلفًا في العصب البصري وتؤثر على الرؤية.">
+            A condition that may damage the optic nerve and affect vision.
+          </p>
+        </div>
+
+        <div class="class-card" data-class="fundus-normal">
+          <div class="class-card-top">
+            <div class="class-abbr">NRM</div>
+          </div>
+          <h3 data-en="Normal Fundus" data-ar="قاع عين طبيعي">Normal Fundus</h3>
+          <p
+            data-en="No clear signs of disease detected in the fundus retinal image."
+            data-ar="لم يتم اكتشاف علامات واضحة لمرض في صورة قاع العين.">
+            No clear signs of disease detected in the fundus retinal image.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ HOW IT WORKS ══════════════════ -->
+  <section class="how-section">
+    <div class="how-inner">
+      <h2 class="how-title"
+        data-en="How It Works"
+        data-ar="كيف يعمل النظام">
+        How It Works
+      </h2>
+      <div class="steps-row">
+        <div class="step-item">
+          <div class="step-number">01</div>
+          <h3 data-en="Upload Retinal Image" data-ar="رفع صورة الشبكية">Upload Retinal Image</h3>
+          <p
+            data-en="Upload an OCT scan or Fundus retinal image from your device."
+            data-ar="قم برفع صورة OCT أو صورة Fundus للشبكية من جهازك.">
+            Upload an OCT scan or Fundus retinal image from your device.
+          </p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-item">
+          <div class="step-number">02</div>
+          <h3 data-en="AI Preprocessing" data-ar="المعالجة الذكية للصورة">
+            AI Preprocessing
+          </h3>
+
+          <p
+            data-en="The image is resized to 224×224 pixels and normalized for the model."
+            data-ar="يتم تغيير حجم الصورة إلى 224×224 وتجهيزها للنموذج الذكي.">
+            The image is resized to 224×224 pixels and normalized for the model.
+          </p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-item">
+          <div class="step-number">03</div>
+          <h3 data-en="Deep Learning Prediction" data-ar="التنبؤ بالتعلم العميق">
+            Deep Learning Prediction
+          </h3>
+
+          <p
+            data-en="A trained convolutional neural network classifies the retinal condition."
+            data-ar="تقوم شبكة عصبية مدربة بتصنيف حالة الشبكية باستخدام التعلم العميق.">
+            A trained convolutional neural network classifies the retinal condition.
+          </p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-item">
+          <div class="step-number">04</div>
+          <h3 data-en="View Results" data-ar="عرض النتائج">
+            View Results
+          </h3>
+
+          <p
+            data-en="The predicted class, confidence score, and clinical notes are displayed."
+            data-ar="يتم عرض النتيجة المتوقعة ونسبة الثقة والملاحظات الطبية.">
+            The predicted class, confidence score, and clinical notes are displayed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <p class="footer-project"
+        data-en="Retinal Disease Classification System"
+        data-ar="نظام تصنيف أمراض الشبكية">
+        Retinal Disease Classification System
+      </p>
+
+      <p class="footer-sub"
+        data-en="Graduation Project — Deep Learning in Medical Imaging"
+        data-ar="مشروع تخرج — التعلم العميق في التصوير الطبي">
+        Graduation Project — Deep Learning in Medical Imaging
+      </p>
+
+      <p class="footer-disclaimer"
+        data-en="For educational and research purposes only. Not a substitute for professional medical advice."
+        data-ar="لأغراض تعليمية وبحثية فقط. لا يُعتبر بديلاً عن الاستشارة الطبية المتخصصة.">
+
+        For educational and research purposes only.
+        Not a substitute for professional medical advice.
+
+      </p>
+
+    </div>
+  </footer>
+  <script src="/static/script.js"></script>
+</body>
+</html>
